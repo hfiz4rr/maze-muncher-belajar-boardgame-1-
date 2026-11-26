@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Maze Muncher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="bar">
+      <div class="brand"><span class="pac" aria-hidden="true"></span>Maze Muncher</div>
+      <button class="ghost" id="pause" type="button" disabled>Jeda</button>
+    </header>
+
+    <div class="layout">
+      <section class="play" aria-label="Papan permainan">
+        <div class="stage">
+          <canvas id="game" width="532" height="588" role="img" aria-label="Labirin Maze Muncher"></canvas>
+          <div class="overlay" id="overlay">
+            <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="title">
+              <h1 id="title"></h1>
+              <p id="message"></p>
+              <button class="primary" id="start" type="button"></button>
+              <p class="keys">Gerak dengan tombol panah atau WASD. Spasi untuk jeda.</p>
+            </div>
+          </div>
+        </div>
+        <div class="dpad" aria-label="Kontrol arah">
+          <button type="button" data-dir="up" aria-label="Atas">▲</button>
+          <button type="button" data-dir="left" aria-label="Kiri">◀</button>
+          <button type="button" data-dir="down" aria-label="Bawah">▼</button>
+          <button type="button" data-dir="right" aria-label="Kanan">▶</button>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Status permainan">
+        <div class="stat">
+          <span class="label">Skor</span>
+          <output class="big" id="score">000000</output>
+          <span class="sub">Terbaik <b id="best">000000</b></span>
+        </div>
+        <div class="stat">
+          <span class="label">Nyawa</span>
+          <div class="lives" id="lives"></div>
+        </div>
+        <div class="stat">
+          <span class="label">Titik tersisa</span>
+          <output class="mid" id="left">0</output>
+          <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+        </div>
+        <div class="stat help">
+          <span class="label">Cara main</span>
+          <p><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> atau <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> untuk bergerak.</p>
+          <p><kbd>Spasi</kbd> untuk jeda atau lanjut.</p>
+          <p>Pellet besar membuat hantu bisa dimakan selama beberapa detik.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
